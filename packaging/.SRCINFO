@@ -1,0 +1,20 @@
+pkgbase = diskwatch
+	pkgdesc = Disk watchdog: shows which app is filling your disk, disk map, safe cleanup (11 languages)
+	pkgver = 1.1.0
+	pkgrel = 1
+	url = https://github.com/eminKING/Diskwatch
+	arch = any
+	license = MIT
+	makedepends = python-build
+	makedepends = python-installer
+	makedepends = python-setuptools
+	makedepends = python-wheel
+	depends = python
+	depends = pyside6
+	depends = python-psutil
+	depends = xcb-util-cursor
+	depends = hicolor-icon-theme
+	source = diskwatch-1.1.0.tar.gz::https://github.com/eminKING/Diskwatch/archive/refs/tags/v1.1.0.tar.gz
+	sha256sums = 41a721c291fd279ec67d31450f038588d0d1ef471284993e6fe1b65a7968ca39
+
+pkgname = diskwatch

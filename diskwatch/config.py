@@ -9,14 +9,14 @@ APP = "DiskWatch"
 IS_WIN = sys.platform.startswith("win")
 
 DEFAULTS = dict(
-    interval=3,          # период опроса дисков, сек
-    window=20,           # окно для расчёта скорости заполнения, сек
-    growth_mb_min=400,   # тревога: МБ/мин
-    used_percent=92,     # тревога: % заполнения
-    cooldown_min=5,      # не повторять тревогу по одному диску, мин
+    interval=3,
+    window=20,
+    growth_mb_min=400,
+    used_percent=92,
+    cooldown_min=5,
     autostart=False,
     lang="",
-    ignored="",           # диски без тревог, через |
+    ignored="",
     dark=True,
     native_notify=True,
     close_to_tray=True,
@@ -34,33 +34,59 @@ class Config:
         self.q.setValue(key, value)
 
 
+def _set_windows_autostart(on: bool, cmd: str):
+    import winreg
+
+    key_path = r"Software\Microsoft\Windows\CurrentVersion\Run"
+
+    try:
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            key_path,
+            0,
+            winreg.KEY_SET_VALUE,
+        ) as key:
+            if on:
+                winreg.SetValueEx(key, APP, 0, winreg.REG_SZ, cmd)
+            else:
+                try:
+                    winreg.DeleteValue(key, APP)
+                except FileNotFoundError:
+                    pass
+    except FileNotFoundError:
+        if on:
+            raise
+
+
+def _set_linux_autostart(on: bool, cmd: str):
+    directory = os.path.expanduser("~/.config/autostart")
+    path = os.path.join(directory, "diskwatch.desktop")
+
+    if on:
+        os.makedirs(directory, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(
+                "[Desktop Entry]\n"
+                "Type=Application\n"
+                "Name=DiskWatch\n"
+                f"Exec={cmd}\n"
+                "Icon=diskwatch\n"
+                "Terminal=false\n"
+            )
+    elif os.path.exists(path):
+        os.remove(path)
+
+
 def set_autostart(on: bool):
     if getattr(sys, "frozen", False):
         cmd = f'"{sys.executable}" --tray'
     else:
         cmd = f'"{sys.executable}" -m diskwatch --tray'
+
     try:
         if IS_WIN:
-            import winreg
-            k = winreg.OpenKey(winreg.HKEY_CURRENT_USER,
-                               r"Software\Microsoft\Windows\CurrentVersion\Run",
-                               0, winreg.KEY_SET_VALUE)
-            if on:
-                winreg.SetValueEx(k, APP, 0, winreg.REG_SZ, cmd)
-            else:
-                try:
-                    winreg.DeleteValue(k, APP)
-                except FileNotFoundError:
-                    pass
+            _set_windows_autostart(on, cmd)
         else:
-            d = os.path.expanduser("~/.config/autostart")
-            f = os.path.join(d, "diskwatch.desktop")
-            if on:
-                os.makedirs(d, exist_ok=True)
-                with open(f, "w", encoding="utf-8") as fh:
-                    fh.write("[Desktop Entry]\nType=Application\nName=DiskWatch\n"
-                             f"Exec={cmd}\nIcon=diskwatch\nTerminal=false\n")
-            elif os.path.exists(f):
-                os.remove(f)
+            _set_linux_autostart(on, cmd)
     except Exception:
         traceback.print_exc()

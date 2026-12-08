@@ -1,29 +1,41 @@
-# Maintainer:<eminislamiv176@gmail.com>
-#   cd packaging && makepkg -si
+
+# Maintainer: Emin Islamov <eminislamiv176@gmail.com>
+
 pkgname=diskwatch
 pkgver=1.1.0
 pkgrel=1
 pkgdesc="Disk watchdog: shows which app is filling your disk, disk map, safe cleanup (11 languages)"
-arch=(any)
-license=(MIT)
-depends=(python pyside6 python-psutil xcb-util-cursor)
-makedepends=(python-build python-installer python-setuptools python-wheel)
+arch=('any')
+url="https://github.com/eminKING/Diskwatch"
+license=('MIT')
 
-prepare() {
-  rm -rf "$srcdir/$pkgname"
-  mkdir -p "$srcdir/$pkgname"
-  cp -r "$startdir/../diskwatch" "$startdir/../pyproject.toml" "$startdir/../README.md" "$startdir/../LICENSE" "$srcdir/$pkgname/"
-}
+depends=('python' 'pyside6' 'python-psutil' 'xcb-util-cursor' 'hicolor-icon-theme')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+
+source=("${pkgname}-${pkgver}.tar.gz::https://github.com/eminKING/Diskwatch/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('41a721c291fd279ec67d31450f038588d0d1ef471284993e6fe1b65a7968ca39')
 
 build() {
-  cd "$srcdir/$pkgname"
-  python -m build --wheel --no-isolation
+    cd "$srcdir"
+
+    /usr/bin/python -m build \
+        --wheel \
+        --no-isolation \
+        --outdir "$srcdir/wheelhouse" \
+        "$srcdir/Diskwatch-$pkgver"
 }
 
 package() {
-  cd "$srcdir/$pkgname"
-  python -m installer --destdir="$pkgdir" dist/*.whl
-  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 "$startdir/diskwatch.desktop" "$pkgdir/usr/share/applications/diskwatch.desktop"
-  install -Dm644 "$startdir/diskwatch.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/diskwatch.svg"
+    /usr/bin/python -m installer \
+        --destdir="$pkgdir" \
+        "$srcdir"/wheelhouse/*.whl
+
+    install -Dm644 "$srcdir/Diskwatch-$pkgver/LICENSE" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    install -Dm644 "$srcdir/Diskwatch-$pkgver/packaging/diskwatch.desktop" \
+        "$pkgdir/usr/share/applications/diskwatch.desktop"
+
+    install -Dm644 "$srcdir/Diskwatch-$pkgver/packaging/diskwatch.svg" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/diskwatch.svg"
 }
