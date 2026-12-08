@@ -13,3 +13,4 @@ dist/
 *.pkg.tar.xz
 *.whl
 EOF
+.idea
