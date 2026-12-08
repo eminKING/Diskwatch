@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DiskWatch
+Comment=Monitors disks and shows who is filling them up
+Exec=diskwatch
+Icon=diskwatch
+Categories=System;Monitor;
+Terminal=false

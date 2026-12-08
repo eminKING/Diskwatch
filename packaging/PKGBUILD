@@ -1,0 +1,29 @@
+# Maintainer:<eminislamiv176@gmail.com>
+#   cd packaging && makepkg -si
+pkgname=diskwatch
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Disk watchdog: shows which app is filling your disk, disk map, safe cleanup (11 languages)"
+arch=(any)
+license=(MIT)
+depends=(python pyside6 python-psutil xcb-util-cursor)
+makedepends=(python-build python-installer python-setuptools python-wheel)
+
+prepare() {
+  rm -rf "$srcdir/$pkgname"
+  mkdir -p "$srcdir/$pkgname"
+  cp -r "$startdir/../diskwatch" "$startdir/../pyproject.toml" "$startdir/../README.md" "$startdir/../LICENSE" "$srcdir/$pkgname/"
+}
+
+build() {
+  cd "$srcdir/$pkgname"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$srcdir/$pkgname"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$startdir/diskwatch.desktop" "$pkgdir/usr/share/applications/diskwatch.desktop"
+  install -Dm644 "$startdir/diskwatch.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/diskwatch.svg"
+}

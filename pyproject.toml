@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diskwatch"
+version = "1.1.0"
+description = "Disk space watchdog: tells you which app is filling your disk, and shows what takes the space"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["PySide6>=6.5", "psutil>=5.9"]
+
+[project.gui-scripts]
+diskwatch = "diskwatch.app:main"
+
+[tool.setuptools]
+packages = ["diskwatch", "diskwatch.i18n"]
