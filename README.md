@@ -1,49 +1,50 @@
 # DiskWatch 1.1
 
-Мощный и лёгкий опенсорсный (MIT) монитор диска для **Linux** и **Windows**: сообщает, **кто забивает диск**,
-показывает, **чем занято место**, и позволяет **безопасно удалить** лишнее прямо в приложении.
+A powerful and lightweight open-source (MIT) disk monitor for **Linux** and **Windows**: tells you **what's filling up your disk**,
+shows **what's taking up space**, and lets you **safely delete** unwanted files right inside the app.
 
-## Возможности
-* **События** — список + подробный разбор каждой тревоги: что случилось (простыми словами), почему сработало
-  (порог и измерение), через сколько диск заполнится, кто пишет (процесс, файлы), что делать.
-  История хранится на диске. Ваши действия (пауза/завершение процесса, удаление) тоже попадают в журнал.
-* **Анализ** — три вида: **Карта** (treemap), **Крупнейшие файлы** (фильтр по типу, сортировка по размеру/дате),
-  **Типы файлов** (видео, архивы, ВМ…).
-* **Удаление внутри приложения** — в корзину или навсегда, с подтверждением и размером; Delete / Shift+Delete.
-  Системные пути (`/usr`, `/etc`, `C:\Windows`…) защищены. Корзина по стандарту freedesktop (Linux) / системная (Windows).
-* **Обзор** — кольца заполнения, тренд («растёт +X/мин, заполнится через …»), живые графики, подсказки по очистке кэшей.
-* **11 языков**: English, Русский, Español, Deutsch, Français, Português (Brasil), Italiano, 简体中文, 日本語, 한국어, Türkçe.
-  Переключение «на лету» в Настройках; язык системы определяется автоматически.
-* Тёмная/светлая тема, трей, автозапуск, выбор отслеживаемых дисков, один экземпляр.
+## Features
+- **Events** — list + detailed breakdown of each alert: what happened (in plain language), why it triggered
+  (threshold and measurement), time until disk full, who's writing (process, files), and what to do.
+  History is stored on disk. Your actions (pausing/killing a process, deletion) are also logged.
+- **Analysis** — three views: **Map** (treemap), **Largest Files** (filter by type, sort by size/date),
+  **File Types** (videos, archives, VMs…).
+- **In-app deletion** — move to trash or delete permanently, with confirmation and size display; Delete / Shift+Delete.
+  System paths (`/usr`, `/etc`, `C:\Windows`…) are protected. Uses freedesktop-compliant trash (Linux) / system Recycle Bin (Windows).
+- **Overview** — usage rings, trend ("growing +X/min, full in …"), live charts, cache cleanup tips.
+- **11 languages**: English, Русский, Español, Deutsch, Français, Português (Brasil), Italiano, 简体中文, 日本語, 한국어, Türkçe.
+  Switch on the fly in Settings; system language is detected automatically.
+- Dark/light theme, system tray, autostart, selectable monitored drives, single-instance mode.
 
-## Установка и запуск
-Arch / CachyOS (самый лёгкий способ — системные Qt/Python, пакет < 1 МБ):
+## Installation & Launch
+Arch / CachyOS (lightest method — uses system Qt/Python, package < 1 MB):
 ```
 sudo pacman -S python-pyside6 python-psutil xcb-util-cursor
-python -m diskwatch                      # из папки проекта
-# или как пакет:  cd packaging && makepkg -si
+python -m diskwatch                      # from the project directory
+# or as a package:  cd packaging && makepkg -si
 ```
-Любая ОС: `pip install -r requirements.txt && python -m diskwatch`  (`--tray`, `--test-alert`)
+Any OS: `pip install -r requirements.txt && python -m diskwatch`  (`--tray`, `--test-alert`)
 
-## Сборка автономной версии
+## Building a Standalone Version
 ```
 pip install pyinstaller
 python build.py --archive     # Linux: dist/DiskWatch-linux.tar.xz, Windows: dist/DiskWatch-windows.zip
 ```
-`build.py` вырезает неиспользуемые части Qt и **проверяет зависимости** (`ldd`), чтобы ничего не сломать.
-Измерено на Linux: 171 МБ → 120 МБ в папке, архив ≈ 32 МБ (основной вес — Qt и данные ICU ≈ 31 МБ).
-Для Windows сборка заметно меньше (Qt там без ICU) — запускайте `build.py` на Windows или через GitHub Actions.
+`build.py` strips unused Qt components and **checks dependencies** (`ldd`) so nothing breaks.
+Measured on Linux: 171 MB → 120 MB unpacked, archive ≈ 32 MB (most of the size is Qt and ICU data ≈ 31 MB).
+The Windows build is noticeably smaller (Qt comes without ICU there) — run `build.py` on Windows or via GitHub Actions.
 
-## Производительность
-* Покой: только `statvfs` раз в 3 с (≈0,2 мс). Процессы смотрятся «залпом» лишь в момент тревоги.
-* Сканер: пул потоков + `os.scandir`, реальный размер (`st_blocks`), жёсткие ссылки — один раз, память ограничена.
-  ~100 тыс. файлов ≈ 2 с.
+## Performance
+- Idle: only `statvfs` once every 3 s (≈ 0.2 ms). Processes are scanned in a single burst only when an alert triggers.
+- Scanner: thread pool + `os.scandir`, actual disk usage (`st_blocks`), hard links counted once, bounded memory.
+  ~100k files ≈ 2 s.
 
-## Переводы
-Все строки — в `diskwatch/i18n/<код>.py`. Проверка: `python tools/check_translations.py`.
-Чтобы добавить язык: скопируйте `en`-ключи в новый модуль, добавьте его в `LANGS`/`LOCALES` в `i18n/__init__.py`.
+## Translations
+All strings are located in `diskwatch/i18n/<code>.py`. Validation: `python tools/check_translations.py`.
+To add a language: copy the `en` keys into a new module and add it to `LANGS`/`LOCALES` in `i18n/__init__.py`.
 
-## Ограничения
-* Чужие процессы видны только от root/администратора. Свои — всегда.
-* Перемещение в корзину **не освобождает место**, пока корзина не очищена (приложение об этом предупреждает).
-* После удаления папок статистика по типам помечается устаревшей до пересканирования.
+## Limitations
+- Other users' processes are visible only when running as root/administrator. Your own processes are always visible.
+- Moving files to the trash **does not free up disk space** until the trash is emptied (the app warns about this).
+- After deleting folders, file-type statistics are marked as outdated until a rescan is performed.
+
