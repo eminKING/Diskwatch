@@ -192,7 +192,7 @@ class Treemap(QWidget):
             else:
                 pct = n.size / self.node.size * 100 if self.node and self.node.size else 0
                 loc = f"<br><span style='color:{T['muted']}'>{n.path}</span>" if n.path else ""
-                files = f" · {nt("files", n.count)}" if n.kind != "file" and n.count else ""
+                files = f" · {nt('files', n.count)}" if n.kind != "file" and n.count else ""
                 self.setToolTip(f"<b>{display_name(n)}</b>{loc}<br>{human(n.size)} · {pct:.1f}%{files}")
                 self.setCursor(Qt.PointingHandCursor if n.kind == "dir" else Qt.ArrowCursor)
 

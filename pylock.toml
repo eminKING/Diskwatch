@@ -1,0 +1,90 @@
+lock-version = "1.0"
+created-by = "pip"
+
+[[packages]]
+name = "appimage"
+version = "4.1.1"
+
+[[packages.wheels]]
+name = "appimage-4.1.1-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/fd/87/49f3656b370d5a2a3903f61cd178d4bb041353c4047ff53569a11c7c9c61/appimage-4.1.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "b224cbeeb1be06285928342d08e4e9bb67ff77b66365a381a54eca8cad1747cc"
+
+[[packages]]
+name = "psutil"
+version = "7.2.2"
+
+[[packages.wheels]]
+name = "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+
+[[packages]]
+name = "pyside6"
+version = "6.12.1"
+
+[[packages.wheels]]
+name = "pyside6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/e8/1e/a4b27457219f540bf251de2ff51d5e13b613d0a66b278172700f60045101/pyside6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "f118b4e8867da9213c8a802e32db86ffd4a282059d853f04729c43c78620add9"
+
+[[packages]]
+name = "pyside6-addons"
+version = "6.12.1"
+
+[[packages.wheels]]
+name = "pyside6_addons-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/dc/de/e479c2f6debdb365029c5e7270636732900d12fcecbe0d6ffb9b1cb0e511/pyside6_addons-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "c6a0f5f9a0b20ee3e90f0213ad91502d42d7537e462aa4f60b5ea4cd0c71acd3"
+
+[[packages]]
+name = "pyside6-essentials"
+version = "6.12.1"
+
+[[packages.wheels]]
+name = "pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/84/58/7ecca315073e1ef37bacc1d5afcf005cb91a9ca1c98224d17cfd7bb252f4/pyside6_essentials-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "a00502f8690532b30eb5a40fc2b9268cb43448c668030812f29b542c09f5cec2"
+
+[[packages]]
+name = "pyside6-pdf"
+version = "6.12.1.140"
+
+[[packages.wheels]]
+name = "pyside6_pdf-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/89/a7/2336ce055db186452223548fbaa9a4f753bef36fb65fba8abbe102775f80/pyside6_pdf-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "e20fb5f050e7e9d18cbbf5bbd067d18d161085f84866d9103b911e08ca45296d"
+
+[[packages]]
+name = "pyside6-webengine"
+version = "6.12.1.140"
+
+[[packages.wheels]]
+name = "pyside6_webengine-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/e0/7b/73f8ff53d41a89348ab63a83699662bda365810c3fe975f8169e4a255cfb/pyside6_webengine-6.12.1.140-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "f45705ea632c2d54fab512cb158b98e33a6fa7c682c31b5680191c3d67507572"
+
+[[packages]]
+name = "shiboken6"
+version = "6.12.1"
+
+[[packages.wheels]]
+name = "shiboken6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/09/5d/9312919bf4b9697d55eab81345e7e549e0d45f0414452ef7624782f5721e/shiboken6-6.12.1-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "d03e14ac31e1c14929ac3962120000165a14d87ffef518c6b06457786c1b6f03"

@@ -14,5 +14,28 @@ dependencies = ["PySide6>=6.5", "psutil>=5.9"]
 [project.gui-scripts]
 diskwatch = "diskwatch.app:main"
 
+[project.scripts]
+diskwatch = "diskwatch.app:main"
+
 [tool.setuptools]
 packages = ["diskwatch", "diskwatch.i18n"]
+
+[tool.appimage]
+build_pylock = "pylock.build.toml"
+
+pylock = "pylock.toml"
+
+app = "diskwatch"
+entry_point = "diskwatch"
+icon = "packaging/diskwatch.svg"
+desktop = "packaging/diskwatch.desktop"
+python_date = "20261208"
+python_sha256 = "c1f4fc504368f6dc26d486edf0a0ba49e5dbf0edaab4de11e66ff713df8c4203"
+appimage_version = "4.1.1"
+appimage_sha256 = "b224cbeeb1be06285928342d08e4e9bb67ff77b66365a381a54eca8cad1747cc"
+appimagetool_version = "appimagetool, continuous build (git version 8c8c91f), build 296 built on 2025-12-04 17:55:56 UTC"
+appimagetool_sha256 = "ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0"
+runtime_sha256 = "2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d"
+runtime_version = "20251108"
+appimagectl_version = "4.1.1"
+python = "3.11"
